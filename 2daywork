@@ -1,0 +1,129 @@
+<header>
+<!-- As a heading -->
+<nav class="navbar bg-body-tertiary" >
+  <div class="container-fluid">
+    <strong><span class="navbar-brand mb-0 h1">MOORTHY TRADERS</span></strong>
+<!--as a nav bar-->
+    <ul class="nav nav-pills">
+  <li class="nav-item">
+    <a class="nav-link" aria-current="page" href="#">HOME</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#">ABOUT US</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#">SERVICES</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="#quotation">QUOTATION</a>
+  </li>
+  
+</ul>
+  </div>
+</nav>
+
+</header>
+<body>
+    <div class="stats-section container mt-4">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <i class="fas fa-receipt fa-2x mb-2"></i>
+                    <h4>Weekly Bills</h4>
+                    <p id="weekly-bills" class="stat-number">120</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <i class="fas fa-users fa-2x mb-2"></i>
+                    <h4>Incoming Customers</h4>
+                    <p id="incoming-customers" class="stat-number">100</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <i class="fas fa-trophy fa-2x mb-2"></i>
+                    <h4>Awards</h4>
+                    <p id="awards" class="stat-number">100</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="product-counter" class="text-center mb-3">Products: 1</div>
+    <div id="quotation" class="container mt-4">
+        <h2 class="text-center mb-3">REQUEST A QUOTATION</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form id="quotation-form" action="#" method="post">
+                    <div class="mb-2">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control form-control-sm" id="name" name="name" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control form-control-sm" id="email" name="email" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control form-control-sm" id="phone" name="phone" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Product/Service</label>
+                        <div id="product-container">
+                            <input type="text" class="form-control form-control-sm mb-1" name="product[]" placeholder="Enter product/service" required>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="add-product">Add Another Product</button>
+                    </div>
+                    <div class="mb-2">
+                        <label for="quantity" class="form-label">Quantity</label>
+                        <input type="number" class="form-control form-control-sm" id="quantity" name="quantity" min="1" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="message" class="form-label">Additional Message</label>
+                        <textarea class="form-control form-control-sm" id="message" name="message" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Function to animate counter
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16); // 60fps
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    start = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(start);
+            }, 16);
+        }
+
+        // Animate counters on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            animateCounter(document.getElementById('weekly-bills'), 150); // Weekly Bills
+            animateCounter(document.getElementById('incoming-customers'), 25); // Incoming Customers
+            animateCounter(document.getElementById('awards'), 5); // Awards
+        });
+
+        document.getElementById('add-product').addEventListener('click', function() {
+            const container = document.getElementById('product-container');
+            const newInput = document.createElement('input');
+            newInput.type = 'text';
+            newInput.className = 'form-control form-control-sm mb-1';
+            newInput.name = 'product[]';
+            newInput.placeholder = 'Enter product/service';
+            newInput.required = true;
+            container.appendChild(newInput);
+
+            // Update the product counter
+            const inputs = container.querySelectorAll('input[name="product[]"]');
+            document.getElementById('product-counter').textContent = 'Products: ' + inputs.length;
+        });
+    </script>
+   </body>
+<center><footer>©️-2026 MOORTHY TRADERS.ALL RIGHTS RESERVED.
+    <h6> ⚠️ CAREFULLY CRAFTED BY NSR TECH DEVELOPMENTS,SALEM.</h6>
